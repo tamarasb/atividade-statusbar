@@ -1,20 +1,24 @@
 import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity} from 'react-native';
 
-const hidden = 0
-
 export default function App() {
+  const [isHidden, setIsHidden] = useState(false)
   return (
     <View style={styles.container}>
       <StatusBar 
         backgroundColor="#191970"
-        style="light" 
+        style="light"
+        hidden={isHidden}
       />
       <Text style={styles.title}>Change StatusBar</Text>
       <TouchableOpacity 
-        style={[styles.buttonContainer, hidden? styles.darkBg : styles.lightBg]}
+        style={[styles.buttonContainer, isHidden? styles.lightBg : styles.darkBg]}
+        onPress={()=>{setIsHidden(!isHidden)}}
       >
-        <Text style={[styles.buttonText, hidden? styles.lightText : styles.darkText]}>Hide</Text>
+        <Text style={[styles.buttonText, isHidden? styles.darkText : styles.lightText]}>
+          {isHidden? 'Show': 'Hide'}
+        </Text>
       </TouchableOpacity>
     </View>
   );
@@ -35,14 +39,14 @@ const styles = StyleSheet.create({
     paddingVertical:10,
     borderRadius:10,
     marginVertical:10,
+    borderColor:'#191970',
+    borderWidth:2
   },
   darkBg:{
     backgroundColor:'#191970',
   },
   lightBg:{
     backgroundColor:'#ffffff',
-    borderColor:'#191970',
-    borderWidth:2
   },
   buttonText:{
     fontSize:16,
